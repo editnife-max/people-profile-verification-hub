@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798144256412,
+      "tag": "0000_training_center_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798144285510,
+      "tag": "0001_workflow_statuses_and_file_access",
+      "breakpoints": true
+    }
+  ]
+}
