@@ -16,7 +16,8 @@ export const modules = [
   { key: 'settings', name: 'Settings', table: 'center_settings', singular: 'setting', description: 'Manage your center information and preferences.' },
 ] as const;
 export type ModuleKey = typeof modules[number]['key'];
-export type DataRow = Record<string, unknown>;
+export type DataValue = string | number | boolean | null | DataValue[] | { [key: string]: DataValue | undefined };
+export type DataRow = Record<string, DataValue | undefined>;
 export function text(row: DataRow, key: string): string { const value = row[key]; return value == null ? '—' : String(value); }
 export const roles = ['director','registration_officer','training_officer','teacher','recording_officer','recorder','agency_coordinator','operations_officer'] as const;
 export const roleLabel = (role: string) => role.split('_').map(s => s.charAt(0).toUpperCase()+s.slice(1)).join(' ');

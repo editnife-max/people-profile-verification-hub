@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ModuleRouteImport } from './routes/$module'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as CandidatesIdRouteImport } from './routes/candidates.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ModuleRoute = ModuleRouteImport.update({
+  id: '/$module',
+  path: '/$module',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CandidatesIdRoute = CandidatesIdRouteImport.update({
+  id: '/candidates/$id',
+  path: '/candidates/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$module': typeof ModuleRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/candidates/$id': typeof CandidatesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$module': typeof ModuleRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/candidates/$id': typeof CandidatesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$module': typeof ModuleRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/candidates/$id': typeof CandidatesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/$module' | '/reset-password' | '/candidates/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/$module' | '/reset-password' | '/candidates/$id'
+  id: '__root__' | '/' | '/$module' | '/reset-password' | '/candidates/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ModuleRoute: typeof ModuleRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  CandidatesIdRoute: typeof CandidatesIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$module': {
+      id: '/$module'
+      path: '/$module'
+      fullPath: '/$module'
+      preLoaderRoute: typeof ModuleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/candidates/$id': {
+      id: '/candidates/$id'
+      path: '/candidates/$id'
+      fullPath: '/candidates/$id'
+      preLoaderRoute: typeof CandidatesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ModuleRoute: ModuleRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  CandidatesIdRoute: CandidatesIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

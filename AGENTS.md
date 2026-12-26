@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use TanStack Start file routes with shared TCMS UI under `src/components/tcms`; authenticated operations use Lovable Cloud, with authorization enforced by database policies and workflow validation triggers.
+- Keep staff roles separate from editable profiles; do not automatically grant roles at signup, because the first Director must be activated by the project owner.
+- Store all candidate files in private storage with immutable versions and short-lived authorized URLs, because candidate identity and videos are sensitive.

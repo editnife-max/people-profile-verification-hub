@@ -1,23 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import { createFileRoute, type ErrorComponentProps, Link } from '@tanstack/react-router';
+import { z } from 'zod';
+import { Dashboard } from '@/components/tcms/dashboard';
+import { overviewOptions } from '@/lib/tcms.queries';
+export const Route=createFileRoute('/')({
+ validateSearch:z.object({range:z.string().optional(),from:z.string().optional(),to:z.string().optional()}),
+ loaderDeps:({search})=>({range:search.range,from:search.from,to:search.to}),
+ loader:async({context,deps})=>{const end=new Date().toISOString().slice(0,10);const start=deps.range==='today'?end:deps.range==='week'?new Date(Date.now()-6*86400000).toISOString().slice(0,10):deps.range==='custom'?deps.from:end.slice(0,7)+'-01';await context.queryClient.ensureQueryData(overviewOptions(start,deps.range==='custom'?deps.to:end));},
+ head:()=>({meta:[{title:'Center Overview | TCMS'},{name:'description',content:'Your training center’s candidates, Arabic learning, video production and verified handovers in one private workspace.'},{property:'og:title',content:'Center Overview | TCMS'},{property:'og:description',content:'A connected workspace for training center operations.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),
+ component:Index,errorComponent:({error}:ErrorComponentProps)=><div className="page"><h1>Unable to load your overview</h1><p>{error.message}</p><Link to="/">Return to overview</Link></div>,notFoundComponent:()=> <div className="page">Overview not found.</div>,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+function Index(){const search=Route.useSearch();return <Dashboard range={search.range??'month'} {...(search.from?{from:search.from}:{})} {...(search.to?{to:search.to}:{})}/>;}
