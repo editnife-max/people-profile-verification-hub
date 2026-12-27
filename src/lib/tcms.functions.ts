@@ -15,7 +15,7 @@ export const listRecords=createServerFn({method:'GET'}).inputValidator(z.object(
  const auth=await currentClient();if(!auth)return {rows:[] as DataRow[],count:0,signedIn:false};
  let query=auth.client.from(data.table).select('*',{count:'exact'}).order(data.table==='center_settings'?'id':'created_at',{ascending:false}).order('id');
  const q=data.q.replace(/[,%()]/g,'').trim();if(q){if(data.table==='candidates')query=query.or(`full_name.ilike.%${q}%,candidate_code.ilike.%${q}%,phone.ilike.%${q}%`);else if(['agencies','brokers','training_batches'].includes(data.table))query=query.ilike('name',`%${q}%`);else if(data.table==='profiles')query=query.ilike('full_name',`%${q}%`);}
- if(data.status&&data.table==='candidates')query=query.eq('training_status',data.status);
+ if(data.status&&data.table==='candidates')query=query.filter('training_status','eq',data.status);
  const page=Math.max(1,Math.floor(data.page));const result=await query.range((page-1)*20,page*20-1);if(result.error)throw new Error(result.error.message);
  return {rows:(result.data??[]) as unknown as DataRow[],count:result.count??0,signedIn:true};
 });
