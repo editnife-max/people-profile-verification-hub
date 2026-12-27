@@ -15,6 +15,13 @@
       "when": 1798144285510,
       "tag": "0001_workflow_statuses_and_file_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798414422128,
+      "tag": "0002_coc_centers_and_role_dashboards",
+      "breakpoints": true
     }
   ]
 }

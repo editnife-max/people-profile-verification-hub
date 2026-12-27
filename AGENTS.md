@@ -31,5 +31,6 @@ use the editor.
 
 ## Application architecture
 - Use TanStack Start file routes with shared TCMS UI under `src/components/tcms`; authenticated operations use Lovable Cloud, with authorization enforced by database policies and workflow validation triggers.
-- Keep staff roles separate from editable profiles; do not automatically grant roles at signup, because the first Director must be activated by the project owner.
+- Keep staff roles separate from editable profiles; do not automatically grant roles at signup, because the first Manager must be activated by the project owner.
 - Store all candidate files in private storage with immutable versions and short-lived authorized URLs, because candidate identity and videos are sensitive.
+- The four staff roles are labels over stored role values (Register=registration_officer, Video Recorder=recording_officer, Supervisor=training_officer, Manager=director) defined in `src/lib/tcms.ts`, because renaming the stored values would mean rewriting every access policy.
