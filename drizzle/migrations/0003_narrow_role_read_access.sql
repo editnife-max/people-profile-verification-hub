@@ -1,0 +1,10 @@
+ALTER POLICY organizations_read ON public.agencies USING ((select public.staff_role()) IN ('director','registration_officer','agency_coordinator'));
+ALTER POLICY organizations_read ON public.brokers USING ((select public.staff_role()) IN ('director','registration_officer','agency_coordinator'));
+ALTER POLICY training_read ON public.attendance USING ((select public.staff_role()) IN ('director','training_officer','teacher') AND public.can_view_candidate(candidate_id));
+ALTER POLICY training_read ON public.training_records USING ((select public.staff_role()) IN ('director','training_officer','recording_officer','teacher') AND public.can_view_candidate(candidate_id));
+ALTER POLICY recording_read ON public.recording_sessions USING ((select public.staff_role()) IN ('director','recording_officer','registration_officer','recorder') AND public.can_view_candidate(candidate_id));
+ALTER POLICY files_read ON public.candidate_videos USING ((select public.staff_role()) IN ('director','recording_officer','registration_officer','recorder') AND public.can_view_candidate(candidate_id));
+ALTER POLICY files_read ON public.candidate_documents USING ((select public.staff_role()) IN ('director','registration_officer') AND public.can_view_candidate(candidate_id));
+ALTER POLICY handoff_read ON public.video_deliveries USING ((select public.staff_role()) IN ('director','agency_coordinator') AND public.can_view_candidate(candidate_id));
+ALTER POLICY handoff_read ON public.candidate_returns USING ((select public.staff_role()) IN ('director','agency_coordinator') AND public.can_view_candidate(candidate_id));
+ALTER POLICY activity_read ON public.activity_logs USING ((select public.staff_role()) IN ('director','operations_officer'));
