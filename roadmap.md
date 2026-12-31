@@ -11,3 +11,7 @@
 - [x] Table sorting on the loaded page, selection exports, clear filters, loading and error feedback.
 - [x] Signed-out navigation across all 16 sections, dashboard and recovery page; desktop, phone, tablet and laptop checks; 13 passing tests.
 - [ ] Signed-in role views, live record submissions, selected-file downloads and candidate profile browser checks — waits for an authorized staff session; automatic owner sign-in found no matching account.
+
+## Premium brand color system
+- [x] Apply shared palette, navigation, dashboard accents and semantic status treatments.
+- [x] Check all 16 signed-out pages, desktop and phone layouts, menus and key text contrast; 13 existing tests passed. Signed-in limitations remain listed above.
